@@ -1,4 +1,4 @@
-import { providerName, tmdbUrl, formatBytes, toLocaleString } from '../../utils.js'
+import { providerName, tmdbUrl, formatBytes, toLocaleString, extractInfoHash } from '../../utils.js'
 
 export default (item) => {
   const torrentName = item.torrent_name || item.magnet_dn || item.magnet_xt
@@ -22,19 +22,23 @@ export default (item) => {
       ${item.torrent_files ? `data-torrent-files="${item.torrent_files.join(';')}"` : ''}
       data-torrent-num-peers="${item.torrent_num_peers || 0}"
       data-torrent-num-seeds="${item.torrent_num_seeds || 0}"
-      data-torrent-inserted-at="${item.inserted_at}">
+      data-torrent-inserted-at="${item.inserted_at}"
+      data-torrent-stats="${item.magnet_uri || item.magnet_xt || extractInfoHash(item)}">
         <div class="top">
           <a class="provider" href="${item.provider_url}" target="_blank">${providerName(item.provider_slug)}</a>
           <div class="download">
-            ${item.download_url ? `<a href="${item.download_url}" target="_blank">⬇️</a>` : ''}
+            <a
+              data-torrent-stats-download-url-href
+              ${item.download_url ? `href="${item.download_url}"` : ''}
+              target="_blank">⬇️</a>
           </div>
         </div>
         <div class="header">
           <div class="name">${torrentName}</div>
           <div class="download-info">
             <div class="peers-seeds">
-              <span><strong>Seeds:</strong> ${item.torrent_num_seeds || '-'}</span>
-              <span><strong>Peers:</strong> ${item.torrent_num_peers || '-'}</span>
+              <span><strong>Seeds:</strong> <span data-torrent-stats-high-seeds>${item.torrent_num_seeds || '-'}</span></span>
+              <span><strong>Peers:</strong> <span data-torrent-stats-high-peers>${item.torrent_num_peers || '-'}</span></span>
               ${item.torrent_is_dying ? '<span role="img" aria-label="Torrent em risco" title="Torrent em risco">💀</span>' : ''}
             </div>
             ${item.torrent_size ? `<div class="size">${formatBytes(item.torrent_size)}</div>` : ''}

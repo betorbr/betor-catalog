@@ -52,5 +52,6 @@ export default ({ title, content, backgroundImage, q } = {}) => `<html lang="pt-
   </div>
   <script src="https://momentjs.com/downloads/moment-with-locales.min.js"></script>
   <script src="/static/moment.js"></script>
+  <script src="/static/torrent-stats.js"></script>
 </body>
 </html>`

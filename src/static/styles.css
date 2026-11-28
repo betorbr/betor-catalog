@@ -231,6 +231,15 @@ section > h2 {
   margin: .5rem 0;
   padding: 1rem;
   background-color: rgba(0, 0, 0, .2);
+  border: 1px solid rgba(230, 126, 34, 0.5);
+}
+
+.item.torrent-stats-done.torrent-stats-ok {
+  border: 1px solid rgba(46, 204, 113, 0.5);
+}
+
+.item.torrent-stats-done.torrent-stats-failed {
+  border: 1px solid rgba(231, 76, 60, 0.5);
 }
 
 .item > .top {
@@ -247,6 +256,10 @@ section > h2 {
 
 .item > .top > .download {
   font-size: 1.25rem;
+}
+
+.download > [data-torrent-stats-download-url-href]:not([href]) {
+  display: none;
 }
 
 .item > .header {

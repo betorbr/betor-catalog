@@ -25,3 +25,10 @@ export const toLocaleString = (value) => {
   const date = new Date(value)
   return date.toLocaleString('pt-br', { timeZone: 'America/Sao_Paulo' })
 }
+
+export const extractInfoHash = (value) => {
+  const magnetXt = typeof value === 'string' ? value : (value?.magnet_uri || value?.magnet_xt)
+  if (!magnetXt) return ''
+  const match = magnetXt.match(/(?:urn:btih:)?([a-fA-F0-9]{40}|[a-zA-Z2-7]{32})/i)
+  return match ? match[1].toLowerCase() : ''
+}
